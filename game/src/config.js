@@ -43,6 +43,15 @@ export const MORALE = { max: 30, shovePrice: 5, gatePrice: 0, chainGain: 5, kill
 /** A unit's turn: AP it may spend, and the price of each order. */
 export const TURN = { moveCost: 1, strikeAp: 1, shoveAp: 1, gateAp: 2, endRecover: 1 };
 
+/** The orders bar: the card sizes share one formula with the click test in input.js. */
+export const ORDERS = { pad: 12, gap: 8, shown: 7, maxWidth: 168, minWidth: 104, top: 32, height: 56 };
+
+export function orderCardWidth(barWidth, count) {
+  const n = Math.max(1, Math.min(count || ORDERS.shown, ORDERS.shown));
+  const fit = (barWidth - ORDERS.pad * 2 - ORDERS.gap * (n - 1)) / n;
+  return Math.max(ORDERS.minWidth, Math.min(ORDERS.maxWidth, fit));
+}
+
 /** Campaign economy, multiplied by the difficulty's reward factor and rounded down. */
 export const REWARD = { base: 80, perKill: 2, perChain: 5, perFloodCombo: 5, noLoss: 10 };
 

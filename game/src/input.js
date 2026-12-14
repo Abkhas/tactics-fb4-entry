@@ -1,7 +1,7 @@
 // Pointer and key input for the canvas: a click is a tile (or an order button), a key is a
 // shortcut. Everything is reported in the 1280x720 logical space, whatever the window size.
 
-import { VIEW, BOARD } from './config.js';
+import { VIEW, BOARD, ORDERS, orderCardWidth } from './config.js';
 
 /** A pointer event in logical canvas coordinates. */
 function logicalPoint(canvas, event) {
@@ -16,13 +16,13 @@ function logicalPoint(canvas, event) {
  * The order button under a point of the orders bar, as an index, or -1.
  * Matches drawOrders: button i starts at x + 12 + i * 112, 56 tall from y + 26.
  */
-export function orderAt(point, barX, barY) {
-  const bw = 104;
-  const gap = 8;
-  const by = barY + 26;
-  if (point.y < by || point.y > by + 56) return -1;
-  for (let i = 0; i < 7; i += 1) {
-    const bx = barX + 12 + i * (bw + gap);
+export function orderAt(point, barX, barY, count = ORDERS.shown, barWidth = VIEW.width - 24) {
+  const n = Math.max(1, Math.min(count || ORDERS.shown, ORDERS.shown));
+  const bw = orderCardWidth(barWidth, n);
+  const by = barY + ORDERS.top;
+  if (point.y < by || point.y > by + ORDERS.height) return -1;
+  for (let i = 0; i < n; i += 1) {
+    const bx = barX + ORDERS.pad + i * (bw + ORDERS.gap);
     if (point.x >= bx && point.x <= bx + bw) return i;
   }
   return -1;
@@ -43,7 +43,7 @@ export function attachInput(canvas, { boardAt, onTile, onOrder, onKey, onHover, 
   canvas.addEventListener('pointerdown', (event) => {
     const p = point(event);
     if (orderBar && event.button === 0) {
-      const index = orderAt(p, orderBar.x, orderBar.y);
+      const index = orderAt(p, orderBar.x, orderBar.y, orderBar.count ? orderBar.count() : ORDERS.shown, orderBar.width);
       if (index >= 0) {
         onOrder?.(index);
         return;

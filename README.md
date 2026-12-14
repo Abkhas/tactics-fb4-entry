@@ -1,7 +1,8 @@
 # FLOODGATE LEDGER
 
-[![made with make.fun](https://img.shields.io/badge/made%20with-make.fun-bounty-111111?labelColor=f2b100)](https://make.fun)
-[![bounty: best turn-based tactics game](https://img.shields.io/badge/bounty-best%20turn--based%20tactics%20game-1f6f54)](https://make.fun/c/best-turn-based-tactics-game-20261213-1600)
+[![make.fun · best-turn-based-tactics-game-20261213-1600](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Abkhas/tactics-fb4-entry/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Abkhas/tactics-fb4-entry/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 [![license: MIT](https://img.shields.io/badge/license-MIT-2b6cb0)](LICENSE)
 [![no build step](https://img.shields.io/badge/build-none%20%C2%B7%20vanilla%20ES%20modules-e8e3d3)](game/index.html)
 [![plays offline](https://img.shields.io/badge/network-none%20%C2%B7%20plays%20offline-e8e3d3)](game/index.html)

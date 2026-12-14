@@ -480,7 +480,15 @@ if (shotName) {
       if (state.screen === 'battle') hoverTile(tile);
     },
     onKey: key,
-    orderBar: { x: BATTLE_LAYOUT.left, y: BATTLE_LAYOUT.ordersY },
+    orderBar: {
+      x: BATTLE_LAYOUT.left,
+      y: BATTLE_LAYOUT.ordersY,
+      width: VIEW.width - BATTLE_LAYOUT.left * 2,
+      count: () => {
+        const unit = state.selection?.unit;
+        return state.battle && unit ? ordersFor(state.battle, unit).length : 0;
+      },
+    },
   });
 }
 

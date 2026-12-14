@@ -51,7 +51,7 @@ function orderOf(battle) {
     .map((u) => u.id);
 }
 
-/** The cover: the Chainman's lash, the exact HIT, the KILL, the push into deep water. */
+/** The cover: the Drifter's long reach, the exact HIT, the KILL, the drop into deep water. */
 function coverShot() {
   const run = { difficulty: 'steady', relics: [], runes: [], edicts: [] };
   const party = [
@@ -76,7 +76,7 @@ function coverShot() {
   const crab = battle.units.find((u) => u.side === 'mire' && u.kind === 'foe' && u.silhouette === 'crab');
   const fish = battle.units.find((u) => u.side === 'mire' && u.kind === 'foe' && u.silhouette === 'fish');
 
-  // A wounded Mire Warden to be lashed over the edge.
+  // A wounded Mire Warden in the channel, three terraces out.
   const sheet = foeSheet('mire_warden');
   const target = makeUnit({
     side: 'mire',
@@ -84,57 +84,57 @@ function coverShot() {
     name: sheet.name,
     sheet,
     col: 5,
-    row: 1,
+    row: 4,
     level: 1,
     color: sheet.color,
     silhouette: sheet.silhouette,
     role: sheet.role,
   });
-  target.hp = 10;
+  target.hp = 5;
   target.range = sheet.range;
   target.push = sheet.push;
   battle.units.push(target);
 
-  putUnit(battle, chainman, 4, 1);
+  putUnit(battle, drifter, 8, 4);
   putUnit(battle, warden, 5, 2);
-  putUnit(battle, drifter, 2, 3);
+  putUnit(battle, chainman, 7, 5);
   putUnit(battle, mender, 3, 3);
-  putUnit(battle, target, 5, 1);
+  putUnit(battle, target, 5, 4);
   if (boss) putUnit(battle, boss, 3, 1);
-  if (crab) putUnit(battle, crab, 6, 5);
+  if (crab) putUnit(battle, crab, 7, 6);
   if (fish) putUnit(battle, fish, 2, 6);
 
   orderOf(battle);
-  battle.activeId = chainman.id;
+  battle.activeId = drifter.id;
   battle.phase = 'player';
-  beginTurn(chainman);
-  chainman.morale = 14;
+  beginTurn(drifter);
+  drifter.morale = 14;
   target.statuses.guard = 0;
 
   log(battle, 'Round 1: the gate opens a terrace.', 'flood');
-  log(battle, 'Wren takes the watchpost and braces.', 'note');
+  log(battle, 'Mara marks the warden from high ground.', 'note');
   log(battle, 'The Mire Warden holds the causeway.', 'enemy');
-  log(battle, 'Ito chains a Silt Fish into the shallows, 2 links.', 'chain');
-  log(battle, 'The Gatekeeper sets its hand on the wheel.', 'boss');
+  log(battle, 'Ito drags the chain taut.', 'chain');
+  log(battle, 'The Gatekeeper turns the wheel.', 'boss');
 
-  const preview = previewStrike(battle, chainman, target, SKILLS.chain_lash);
-  const shove = previewShove(battle, chainman, target, SKILLS.chain_lash.push);
-  const orders = ordersFor(battle, chainman).map((o) => ({ ...o, enabled: o.id === 'gate' ? true : o.enabled }));
+  const preview = previewStrike(battle, drifter, target, SKILLS.drifter_reach);
+  const keep = ['strike', 'shove', 'drifter_reach'];
+  const orders = ordersFor(battle, drifter).filter((o) => keep.includes(o.id));
   const tag = [
     { text: `${preview.terms.hit}% HIT`, size: 14, weight: 900 },
     { text: `${preview.damage.lo}–${preview.damage.hi} DMG · ${preview.verdict}`, size: 11, weight: 700 },
-    { text: `${shove.links} LINKS · +${shove.water} DEEP`, size: 10, weight: 600, color: '#f0b53f' },
+    { text: `RANGE ${preview.range} · ${SKILLS.drifter_reach.ap} AP`, size: 10, weight: 600, color: '#f0b53f' },
   ];
   return {
     screen: 'battle',
     battle,
-    selection: { unit: chainman, orderId: 'chain_lash' },
+    selection: { unit: drifter, orderId: 'drifter_reach' },
     preview,
     target,
     orders,
     tag,
     telegraph: boss?.alive ? { centre: { col: boss.col, row: boss.row }, radius: boss.slam?.radius ?? 4 } : null,
-    hint: 'Click the Mire Warden to lash it over the edge.',
+    hint: 'Click the Mire Warden to reach it.',
     hintKey: 'LMB · target',
     marks: 128,
     difficulty: 'steady',

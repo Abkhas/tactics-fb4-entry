@@ -3,7 +3,7 @@
 // and the footer counts. Paper, ink and one accent per idea, so the board stays the loudest
 // thing on the screen.
 
-import { FONT, MORALE, PALETTE } from '../config.js';
+import { FONT, MORALE, ORDERS, PALETTE, orderCardWidth } from '../config.js';
 import { CLASS_IDS } from '../data/classes.js';
 import { FOE_IDS, BOSS_IDS } from '../data/foes.js';
 import { MAP_IDS } from '../data/maps.js';
@@ -201,13 +201,14 @@ export function drawDamagePanel(ctx, x, y, w, target, preview) {
  */
 export function drawOrders(ctx, x, y, w, orders, selectedId, { time = 0 } = {}) {
   const h = 96;
-  panel(ctx, x, y, w, h);
+  const n = Math.max(1, Math.min(orders.length, ORDERS.shown));
+  const gap = ORDERS.gap;
+  const bw = orderCardWidth(w, n);
+  panel(ctx, x, y, Math.min(w, ORDERS.pad * 2 + n * (bw + gap) - gap), h);
   captionTracked(ctx, 'Orders', x + 12, y + 15);
-  const bw = 104;
-  const gap = 8;
-  orders.slice(0, 7).forEach((order, i) => {
-    const bx = x + 12 + i * (bw + gap);
-    const by = y + 26;
+  orders.slice(0, ORDERS.shown).forEach((order, i) => {
+    const bx = x + ORDERS.pad + i * (bw + gap);
+    const by = y + ORDERS.top;
     const enabled = order.enabled;
     const selected = order.id === selectedId;
     roundRect(ctx, bx, by, bw, 56, 9);
